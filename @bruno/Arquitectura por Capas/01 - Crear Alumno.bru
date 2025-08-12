@@ -1,0 +1,35 @@
+meta {
+  name: 01 - Crear Alumno Válido
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/alumnos
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: {{contentType}}
+}
+
+body:json {
+  {
+    "id": 1,
+    "nombre": "Juan",
+    "apellido": "Pérez",
+    "estado": "ACTIVO",
+    "edad": 25
+  }
+}
+
+tests {
+  test("Status code is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+  
+  test("Response time is less than 2000ms", function() {
+    expect(res.getResponseTime()).to.be.below(2000);
+  });
+}

@@ -1,0 +1,35 @@
+meta {
+  name: 05 - Error ID Duplicado
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/alumnos
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: {{contentType}}
+}
+
+body:json {
+  {
+    "id": 1,
+    "nombre": "Pedro",
+    "apellido": "Rodríguez",
+    "estado": "ACTIVO",
+    "edad": 22
+  }
+}
+
+tests {
+  test("Status code is 409 (Conflict)", function() {
+    expect(res.getStatus()).to.equal(409);
+  });
+  
+  test("Response contains error message", function() {
+    expect(res.getBody()).to.contain("Ya existe un alumno con el ID");
+  });
+}

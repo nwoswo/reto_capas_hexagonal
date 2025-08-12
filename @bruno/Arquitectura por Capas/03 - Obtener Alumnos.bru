@@ -1,0 +1,44 @@
+meta {
+  name: 08 - Obtener Alumnos Activos
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/alumnos/activos
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: {{contentType}}
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response is an array", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+  
+  test("All alumnos have ACTIVO status", function() {
+    const alumnos = res.getBody();
+    alumnos.forEach(alumno => {
+      expect(alumno.estado).to.equal('ACTIVO');
+    });
+  });
+  
+  test("Response contains expected fields", function() {
+    const alumnos = res.getBody();
+    if (alumnos.length > 0) {
+      const alumno = alumnos[0];
+      expect(alumno).to.have.property('id');
+      expect(alumno).to.have.property('nombre');
+      expect(alumno).to.have.property('apellido');
+      expect(alumno).to.have.property('estado');
+      expect(alumno).to.have.property('edad');
+    }
+  });
+}

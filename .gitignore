@@ -1,0 +1,313 @@
+# ====================================================
+# 🏗️ banco ALUMNOS - WORKSPACE GITIGNORE  
+# ====================================================
+# Multi-módulo con Arquitectura por Capas vs Hexagonal
+# Incluye: Java, Spring Boot, Gradle, Docker, IDEs
+
+# ====================================================
+# 📦 JAVA & SPRING BOOT
+# ====================================================
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+logs/
+log/
+
+# Application logs
+application*.log
+spring*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
+
+# Java heap dumps
+*.hprof
+
+# Spring Boot specific
+spring-boot-*.log
+
+# ====================================================
+# 🔧 GRADLE & BUILD TOOLS
+# ====================================================
+
+# Gradle
+.gradle/
+**/build/
+!src/**/build/
+
+# Gradle cache
+.gradletasknamecache
+
+# Gradle GUI config
+gradle-app.setting
+
+# Gradle wrapper (keep these)
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# Build outputs de subproyectos
+capas/build/
+hexagonal/build/
+
+# ====================================================
+# 🏢 IDES & EDITORS
+# ====================================================
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# User-specific stuff
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+
+# Sensitive files
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+
+# SonarLint & SonarQube
+.idea/**/sonarlint/
+.idea/**/sonarIssues.xml
+
+### Eclipse ###
+.metadata
+bin/
+.settings/
+.loadpath
+.recommenders
+.project
+.classpath
+.apt_generated/
+.apt_generated_test/
+.sts4-cache/
+
+### Visual Studio Code ###
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Local History
+.history/
+.ionide
+
+### Cursor Editor ###
+.cursor/
+
+# ====================================================
+# 🐳 DOCKER & CONTAINERS
+# ====================================================
+
+# Docker
+.dockerignore.bak
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Docker volumes data
+docker-data/
+volumes/
+
+# Container logs
+docker-logs/
+
+# ====================================================
+# 🧪 TESTING & COVERAGE
+# ====================================================
+
+# Test outputs
+test-results/
+coverage/
+.coverage/
+jacoco/
+*.exec
+
+# JUnit
+TEST-*.xml
+
+# TestNG
+test-output/
+
+# Allure
+allure-results/
+allure-report/
+
+# ====================================================
+# 🌐 WEB & API TESTING
+# ====================================================
+
+# Bruno API testing (keep collection, ignore cache)
+@bruno/**/.cache/
+@bruno/**/node_modules/
+@bruno/**/.env.local
+
+# Postman (if used)
+*.postman_environment.json
+*.postman_collection.json.bak
+
+# Insomnia (if used)
+.insomnia/
+
+# ====================================================
+# 🗄️ DATABASES
+# ====================================================
+
+# H2 Database files
+*.db
+*.trace.db
+*.lock.db
+data/
+database/
+
+# SQL dumps (development)
+dump.sql
+*.sql.backup
+
+# ====================================================
+# 📊 MONITORING & PROFILING
+# ====================================================
+
+# Application metrics
+micrometer/
+metrics/
+
+# JProfiler
+jprofiler/
+*.jps
+
+# YourKit
+*.yk
+
+# ====================================================
+# 🔐 SECURITY & SECRETS
+# ====================================================
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Secrets
+secrets/
+*.key
+*.pem
+*.p12
+*.jks
+keystore.*
+
+# Config files with sensitive data
+application-local.yml
+application-local.properties
+application-dev.yml
+application-prod.yml
+
+# ====================================================
+# 📁 OS & SYSTEM FILES
+# ====================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.nfs*
+
+# ====================================================
+# 🚀 DEPLOYMENT & CI/CD
+# ====================================================
+
+# Deployment artifacts
+dist/
+deploy/
+release/
+
+# CI/CD cache
+.ci/
+.github/workflows/cache/
+
+# Terraform (if used)
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Kubernetes (if used)
+k8s-secrets/
+
+# ====================================================
+# 📚 DOCUMENTATION & TEMP FILES
+# ====================================================
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# Cache directories
+cache/
+.cache/
+
+# Node modules (if any frontend tools)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ====================================================
+# 🎯 PROJECT-SPECIFIC EXCLUSIONS
+# ====================================================
+
+# Generated MapStruct classes (if wanted to ignore)
+# **/generated-sources/
+
+# Spring Boot DevTools restart trigger
+.spring-boot-devtools.trigger
+
+# Application PID files
+*.pid
+
+# Custom ignored files
+ignore/
+scratch/
+experimental/

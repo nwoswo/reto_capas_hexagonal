@@ -1,0 +1,25 @@
+meta {
+  name: Health Check - Capas (7080)
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:7080/actuator/health
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Application is UP", function() {
+    expect(res.getBody().status).to.equal('UP');
+  });
+}
